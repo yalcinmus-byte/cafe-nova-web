@@ -193,7 +193,7 @@ export function NewOnMenu({ c }: { c: Homepage['newOnMenu'] }) {
   return (
     <section className="new-dish" aria-labelledby="new-dish-title">
       <div className="wrap new-dish__inner">
-        <figure className="new-dish__img">{src ? <img src={src} alt={dish.name} loading="lazy" /> : <span className="new-dish__ph" aria-hidden="true">{dish.name.charAt(0)}</span>}<span className="new-dish__tag">New</span></figure>
+        <figure className="new-dish__img">{src ? <img src={src} alt={dish.name} loading="lazy" /> : <span className="new-dish__ph" aria-hidden="true"><img src="/brand/nova-arcs.svg" alt="" /></span>}{dish.badges?.includes('new') && <span className="new-dish__tag">New</span>}</figure>
         <div>
           {c?.eyebrow && <p className="eyebrow">{c.eyebrow}</p>}
           <h2 id="new-dish-title">{c?.title}</h2>
@@ -441,6 +441,46 @@ export function OffersSection({ offers }: { offers: Offer[] }) {
               </li>
             )
           })}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+
+/** Cakes & bakes from the counter (CMS: Menu → Dishes in the "Cakes & bakes" section), with any offer linked to them. */
+export function CakeCounter({ items, offers }: { items: MenuItem[]; offers: Offer[] }) {
+  if (!items.length) return null
+  const now = londonNow()
+  const catId = typeof items[0].category === 'object' ? items[0].category?.id : items[0].category
+  const offer = offers.find((o) => (o.categories ?? []).some((c) => (typeof c === 'object' ? c.id : c) === catId))
+  const photo = (i: MenuItem) => (typeof i.photo === 'object' && i.photo ? (i.photo as Media).url : null) || i.photoPath
+  return (
+    <section className="counter" aria-labelledby="counter-title">
+      <div className="wrap">
+        <div className="counter__head">
+          <div>
+            <p className="eyebrow">Coffee &amp; cake</p>
+            <h2 id="counter-title">From the cake counter</h2>
+            <p>Baked treats with Alchemy coffee. The selection changes through the week — ask the team what’s fresh today.</p>
+          </div>
+          {offer && (
+            <p className={`counter__offer ${isLive(offer, now) ? 'is-live' : ''}`}>
+              <b>{offer.title}</b>
+              <span>{isLive(offer, now) ? 'On now · ' : ''}{schedule(offer)}</span>
+            </p>
+          )}
+        </div>
+        <ul className="counter__grid">
+          {items.slice(0, 4).map((i) => (
+            <li key={i.id}>
+              <Link href={`/menu#${i.slug}`}>
+                <span className="counter__img">{photo(i) ? <img src={photo(i)!} alt={i.name} loading="lazy" /> : <img className="counter__arcs" src="/brand/nova-arcs.svg" alt="" />}</span>
+                <b>{i.name}</b>
+                <small>{i.price != null ? gbp(i.price) : 'At the counter'}</small>
+              </Link>
+            </li>
+          ))}
         </ul>
       </div>
     </section>

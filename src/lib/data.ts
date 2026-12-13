@@ -11,21 +11,33 @@ export const getService = cache(async () => (await db()).findGlobal({ slug: 'ser
 
 export type MenuSection = MenuCategory & { items: MenuItem[] }
 
-/** Published menu: dishes without a price stay hidden until the team completes them. */
+/** Slug of the section shown as "from the counter": its dishes appear even before they have a price. */
+export const COUNTER = 'cakes'
+
+/**
+ * Published menu. Dishes without a price stay hidden until the team completes them (except the counter section),
+ * and dishes badged "seasonal" only show while their season's theme is running.
+ */
 export const getMenu = cache(async (): Promise<MenuSection[]> => {
   const p = await db()
-  const [cats, items] = await Promise.all([
+  const [cats, items, theme] = await Promise.all([
     p.find({ collection: 'menu-categories', limit: 0, pagination: false, sort: 'order' }),
-    p.find({ collection: 'menu-items', limit: 0, pagination: false, sort: 'order', depth: 1, where: { price: { exists: true } } }),
+    p.find({ collection: 'menu-items', limit: 0, pagination: false, sort: 'order', depth: 1 }),
+    getActiveTheme(),
   ])
-  return cats.docs
-    .map((c) => ({ ...c, items: items.docs.filter((i) => (typeof i.category === 'object' ? i.category?.id : i.category) === c.id) }))
-    .filter((c) => c.items.length > 0)
+  const inSeason = new Set((theme?.seasonalItems ?? []).map((i) => (typeof i === 'object' ? i.id : i)))
+  const counter = cats.docs.find((c) => c.slug === COUNTER)?.id
+  const catId = (i: MenuItem) => (typeof i.category === 'object' ? i.category?.id : i.category)
+  const shown = items.docs.filter((i) => (i.price != null || catId(i) === counter) && (!i.badges?.includes('seasonal') || inSeason.has(i.id)))
+  return cats.docs.map((c) => ({ ...c, items: shown.filter((i) => catId(i) === c.id) })).filter((c) => c.items.length > 0)
 })
+
+/** Cakes & bakes for the homepage counter strip. */
+export const getCounter = cache(async () => (await getMenu()).find((c) => c.slug === COUNTER)?.items.filter((i) => i.available !== false) ?? [])
 
 export const getSignatures = cache(async () => {
   const p = await db()
-  const r = await p.find({ collection: 'menu-items', where: { signature: { equals: true }, price: { exists: true } }, limit: 8, sort: 'order', depth: 1 })
+  const r = await p.find({ collection: 'menu-items', where: { signature: { equals: true }, price: { exists: true } }, limit: 10, sort: 'order', depth: 1 })
   return r.docs
 })
 

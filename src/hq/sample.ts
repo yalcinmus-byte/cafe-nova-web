@@ -31,7 +31,10 @@ export type Day = { date: Date; dow: number; takings: number; prior: number; tx:
 
 export type Status = 'good' | 'warning' | 'serious' | 'critical' | 'missing'
 
-export function getSample() {
+export type Period = 1 | 7 | 28
+export const parsePeriod = (v?: string | string[] | null): Period => (v === '1' ? 1 : v === '7' ? 7 : 28)
+
+export function getSample(n: Period = 28) {
   const rnd = mulberry32(20261024)
   const days: Day[] = []
   for (let i = 0; i < DAYS; i++) {
@@ -205,9 +208,16 @@ export function getSample() {
     { name: 'Waste log', why: 'What gets thrown away, and why', done: false },
   ]
 
+  // Headline numbers follow the chosen period (last n days of the export); patterns and advice use the full 28 days.
+  const sel = days.slice(-n)
+  const pTakings = sum(sel.map((d) => d.takings)), pPrior = sum(sel.map((d) => d.prior)), pTx = sum(sel.map((d) => d.tx))
+  const pChannels = CH.map((c) => ({ ...c, value: Math.round(pTakings * c.share) }))
+  const dm = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+  const name = n === 1 ? 'Latest day' : `Last ${n} days`
   return {
-    period: { from: days[0].date, to: days[DAYS - 1].date, label: '27 Sep – 24 Oct 2026', compare: 'previous 28 days' },
-    days, takings, prior, tx, priorTx, net, growth, byDow, weekendAvg, heat, channels, commission,
+    period: { n, name, from: sel[0].date, to: sel[sel.length - 1].date, label: n === 1 ? `${sel[0].date.toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' })} ${dm(sel[0].date)} 2026` : `${dm(sel[0].date)} – ${dm(sel[sel.length - 1].date)} 2026`, compare: n === 1 ? 'the same day in the period before' : `previous ${n} days` },
+    days: sel, spark: days.slice(-Math.max(n, 7)), takings: pTakings, prior: pPrior, tx: pTx, priorTx: Math.round(pPrior / 12.05), net: pTakings / VAT,
+    growth: +(((pTakings - pPrior) / pPrior) * 100).toFixed(1), byDow, weekendAvg, heat, channels: pChannels, commission: Math.round(pChannels[2].value * 0.3),
     pct, prime, profit, costs, menu, popLine, marginLine, checks, score, urgent, insights, team, threads,
     SOURCES, uses, sourceState, missing,
   }

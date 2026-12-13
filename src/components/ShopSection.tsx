@@ -15,10 +15,13 @@ const gbp = (n: number) => `£${n.toFixed(2)}`
 
 export function ShopSection({ items, opts, head }: { items: ShopItem[]; opts: Opts; head?: { eyebrow?: string | null; title?: string | null; text?: string | null } }) {
   const [tab, setTab] = useState('all')
+  const [more, setMore] = useState(false)
   const [mode, setMode] = useState<Fulfilment>('collection')
   const lines = useBasket()
   const groups = useMemo(() => [...new Set(items.map((i) => i.group))], [items])
-  const shown = tab === 'all' ? items : items.filter((i) => i.group === tab)
+  const LIMIT = 8
+  const inTab = tab === 'all' ? items : items.filter((i) => i.group === tab)
+  const shown = more ? inTab : inTab.slice(0, LIMIT)
   const subtotal = lines.reduce((s, l) => s + l.qty * l.price, 0)
   const count = lines.reduce((s, l) => s + l.qty, 0)
   const canOrder = opts.live && (opts.collection || opts.delivery)
@@ -62,14 +65,14 @@ export function ShopSection({ items, opts, head }: { items: ShopItem[]; opts: Op
           <div>
             <div className="chips" role="tablist" aria-label="Filter dishes">
               {['all', ...groups].map((g) => (
-                <button key={g} type="button" role="tab" aria-selected={tab === g} className={tab === g ? 'is-on' : ''} onClick={() => setTab(g)}>{g === 'all' ? 'All' : GROUPS[g] ?? g}</button>
+                <button key={g} type="button" role="tab" aria-selected={tab === g} className={tab === g ? 'is-on' : ''} onClick={() => { setTab(g); setMore(false) }}>{g === 'all' ? 'All' : GROUPS[g] ?? g}</button>
               ))}
             </div>
             <ul className="products-grid">
               {shown.map((i) => (
                 <li key={i.slug} className="product">
                   <div className={`product__img ${i.photo ? '' : 'product__img--ph'}`} data-group={i.group}>
-                    {i.photo ? <img src={i.photo} alt={i.name} loading="lazy" /> : <span className="product__ph" aria-hidden="true">{i.name.replace(/^Alchemy Coffee — /, '').charAt(0)}</span>}
+                    {i.photo ? <img src={i.photo} alt={i.name} loading="lazy" /> : <span className="product__ph" aria-hidden="true"><img src="/brand/nova-arcs.svg" alt="" /><em>{i.category}</em></span>}
                     {i.badges?.[0] && BADGES[i.badges[0]] && <span className={`product__flag badge-pill badge-pill--${BADGES[i.badges[0]].tone}`}>{BADGES[i.badges[0]].label}</span>}
                   </div>
                   <div className="product__body">
@@ -86,6 +89,9 @@ export function ShopSection({ items, opts, head }: { items: ShopItem[]; opts: Op
                 </li>
               ))}
             </ul>
+            {inTab.length > LIMIT && (
+              <p className="shop__more"><button type="button" className="btn btn--outline" onClick={() => setMore(!more)} aria-expanded={more}>{more ? 'Show fewer' : `Show all ${inTab.length}`}</button></p>
+            )}
           </div>
 
         </div>

@@ -8,6 +8,7 @@ import * as migration_20261024_100751_v7_careers_teaser from './20261024_100751_
 import * as migration_20261024_104045_v8_whatsapp from './20261024_104045_v8_whatsapp';
 import * as migration_20261025_121500_v9_dish_photos from './20261025_121500_v9_dish_photos';
 import * as migration_20261025_214802_v10_offers_allergy_partners from './20261025_214802_v10_offers_allergy_partners';
+import * as migration_20261213_141500_v11_real_photos_counter from './20261213_141500_v11_real_photos_counter';
 
 export const migrations = [
   {
@@ -59,5 +60,10 @@ export const migrations = [
     up: migration_20261025_214802_v10_offers_allergy_partners.up,
     down: migration_20261025_214802_v10_offers_allergy_partners.down,
     name: '20261025_214802_v10_offers_allergy_partners'
+  },
+  {
+    up: migration_20261213_141500_v11_real_photos_counter.up,
+    down: migration_20261213_141500_v11_real_photos_counter.down,
+    name: '20261213_141500_v11_real_photos_counter'
   },
 ];

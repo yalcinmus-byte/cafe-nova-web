@@ -1,13 +1,13 @@
 import React from 'react'
-import { getSample } from '@/hq/sample'
+import { getSample, parsePeriod } from '@/hq/sample'
 import { Badge, Card, CardHead, gbp, PageHead, Who } from '@/hq/ui'
 import { Ideas, MixCard, PoundCard } from '@/hq/sections'
 import { NumberTicker } from '@/hq/magic/NumberTicker'
 
 export const metadata = { title: 'Money & costs' }
 
-export default function Money() {
-  const s = getSample()
+export default async function Money({ searchParams }: { searchParams: Promise<{ p?: string }> }) {
+  const s = getSample(parsePeriod((await searchParams).p))
   const money = s.urgent.filter((u) => u.agent === 'cfo' || u.agent === 'suppliers')
   const rows = [
     { name: 'Food & drink', p: s.pct.food, target: '28–32%', st: 'good' as const },

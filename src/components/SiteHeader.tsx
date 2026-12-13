@@ -10,8 +10,6 @@ const NAV = [
   { href: '/events', label: 'Events' },
   { href: '/private-hire', label: 'Book an event' },
   { href: '/about', label: 'About' },
-  { href: '/blog', label: 'Journal' },
-  { href: '/careers', label: 'Careers' },
   { href: '/visit', label: 'Visit' },
   { href: '/contact', label: 'Contact' },
 ]

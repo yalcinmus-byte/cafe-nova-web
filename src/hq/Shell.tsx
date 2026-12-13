@@ -1,7 +1,7 @@
 'use client'
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useSearchParams } from 'next/navigation'
 
 type NavAgent = { slug: string; icon: string; persona: string; name: string; status: 'demo' | 'needs' | 'ready'; open: number }
 
@@ -21,6 +21,10 @@ function Ico({ d }: { d: string }) {
 
 export function Shell({ agents, user, urgent, children }: { agents: NavAgent[]; user: string; urgent: number; children: React.ReactNode }) {
   const path = usePathname()
+  const p = useSearchParams().get('p')
+  const period = p === '1' || p === '7' ? p : '28'
+  const q = period === '28' ? '' : `?p=${period}`
+  const hasPeriod = ['/hq', '/hq/sales', '/hq/money'].includes(path)
   const [open, setOpen] = useState(false)
   useEffect(() => setOpen(false), [path])
   const is = (href: string) => (href === '/hq' ? path === '/hq' : path === href || path.startsWith(href + '/'))
@@ -37,7 +41,7 @@ export function Shell({ agents, user, urgent, children }: { agents: NavAgent[]; 
         <nav className="hqs__nav">
           <span className="hqs__cap">Business</span>
           {MAIN.map((m) => (
-            <Link key={m.href} href={m.href} className={`hqs__link ${is(m.href) ? 'is-on' : ''}`} aria-current={is(m.href) ? 'page' : undefined}>
+            <Link key={m.href} href={['/hq', '/hq/sales', '/hq/money'].includes(m.href) ? m.href + q : m.href} className={`hqs__link ${is(m.href) ? 'is-on' : ''}`} aria-current={is(m.href) ? 'page' : undefined}>
               <Ico d={m.icon} />{m.label}{m.href === '/hq' && urgent > 0 && <em className="hqs__count">{urgent}</em>}
             </Link>
           ))}
@@ -68,9 +72,13 @@ export function Shell({ agents, user, urgent, children }: { agents: NavAgent[]; 
         <header className="hqs__top">
           <button type="button" className="hqs__burger" onClick={() => setOpen(true)} aria-label="Open menu"><span /><span /><span /></button>
           <span className="hqs__sample"><i aria-hidden="true" />Sample data · switches to your EPOS when connected</span>
-          <div className="hqs__chips" aria-label="Period">
-            <span>Today</span><span>7 days</span><span className="is-on">28 days</span><span>Quarter</span>
-          </div>
+          {hasPeriod && (
+            <nav className="hqs__chips" aria-label="Period">
+              {[['1', 'Latest day'], ['7', '7 days'], ['28', '28 days']].map(([v, l]) => (
+                <Link key={v} href={v === '28' ? path : `${path}?p=${v}`} className={period === v ? 'is-on' : ''} aria-current={period === v ? 'true' : undefined} scroll={false}>{l}</Link>
+              ))}
+            </nav>
+          )}
         </header>
         <main className="hqs__content">{children}</main>
       </div>

@@ -28,6 +28,7 @@ export async function Today({ payload }: Props) {
   const all = items.docs
   const soldOut = all.filter((d) => !d.available).length
   const noPrice = all.filter((d) => d.price == null).length
+  const noPhoto = all.filter((d) => !d.photo && !d.photoPath).length
   const noAllergens = all.filter((d) => !d.allergens || d.allergens.length === 0).length
   const now = Date.now()
   const active = themes.docs.find(
@@ -67,9 +68,10 @@ export async function Today({ payload }: Props) {
           <h2>Menu health</h2>
           <p className="nova-big">{all.length} dishes</p>
           <ul className="nova-list">
-            <li><b>{soldOut}</b> marked unavailable today</li>
-            <li><b>{noPrice}</b> missing a price (hidden on the site)</li>
-            <li><b>{noAllergens}</b> waiting for kitchen allergen check</li>
+            <li><Link href="/admin/collections/menu-items?limit=100&where[available][equals]=false"><b>{soldOut}</b> marked unavailable today</Link></li>
+            <li><Link href="/admin/collections/menu-items?limit=100&where[price][exists]=false"><b>{noPrice}</b> missing a price (hidden on the site)</Link></li>
+            <li><Link href="/admin/collections/menu-items?limit=100&where[allergens][exists]=false"><b>{noAllergens}</b> waiting for kitchen allergen check</Link></li>
+            <li><Link href="/admin/collections/menu-items?limit=100&where[and][0][photo][exists]=false&where[and][1][photoPath][exists]=false"><b>{noPhoto}</b> without a photo</Link></li>
           </ul>
           <Link className="nova-btn nova-btn--ghost" href="/admin/collections/menu-items">Edit the menu</Link>
         </article>

@@ -3,14 +3,14 @@ import { Header, Footer } from '@/components/Chrome'
 import { RestaurantJsonLd } from '@/components/JsonLd'
 import { PlatesCarousel, type Plate } from '@/components/PlatesCarousel'
 import type { Media } from '@/payload-types'
-import { getActiveTheme, getHomeEvents, getHomepage, getJobs, getReviews, getService, getSettings, getShop, getShopItems, getSignatures, getPartners, getOffers, orderingState } from '@/lib/data'
+import { getActiveTheme, getHomeEvents, getHomepage, getJobs, getReviews, getService, getSettings, getShop, getShopItems, getSignatures, getPartners, getOffers, getCounter, orderingState } from '@/lib/data'
 import { discounted, londonNow, offerFor } from '@/lib/offers'
-import { BookEvent, CareersTeaser, OffersSection, SupplierBar, EventsStrip, FindUsBar, GoogleSection, NewOnMenu, Products, Seasonal, TripadvisorSection, Values, Welcome } from '@/components/HomeSections'
+import { BookEvent, CakeCounter, CareersTeaser, OffersSection, SupplierBar, EventsStrip, FindUsBar, GoogleSection, NewOnMenu, Products, Seasonal, TripadvisorSection, Values, Welcome } from '@/components/HomeSections'
 import { ShopSection } from '@/components/ShopSection'
 import { deliveryAreas } from '@/lib/ordering'
 
 export default async function Home() {
-  const [settings, svc, dishes, events, theme, reviews, shop, shopItemsRaw, home, jobs, partners, offers] = await Promise.all([getSettings(), getService(), getSignatures(), getHomeEvents(), getActiveTheme(), getReviews(), getShop(), getShopItems(), getHomepage(), getJobs(), getPartners(), getOffers()])
+  const [settings, svc, dishes, events, theme, reviews, shop, shopItemsRaw, home, jobs, partners, offers, cakes] = await Promise.all([getSettings(), getService(), getSignatures(), getHomeEvents(), getActiveTheme(), getReviews(), getShop(), getShopItems(), getHomepage(), getJobs(), getPartners(), getOffers(), getCounter()])
   const now = londonNow()
   const shopItems = shopItemsRaw.map((i) => {
     const off = offerFor({ id: i.id, category: i.categoryId }, offers, now)
@@ -38,7 +38,8 @@ export default async function Home() {
         <HeroFilm orderLive={order.live} title={home.hero?.title} text={home.hero?.text} captions={home.hero?.captions} />
         {home.plates?.show !== false && <PlatesCarousel orderLive={order.live} plates={plates} head={home.plates} />}
         {home.shop?.show !== false && <ShopSection items={shopItems} opts={shopOpts} head={home.shop} />}
-        <OffersSection offers={offers.filter((o) => o.showOnHome)} />
+        <CakeCounter items={cakes} offers={offers} />
+        <OffersSection offers={offers.filter((o) => o.showOnHome && !(cakes.length && (o.categories ?? []).length))} />
         <NewOnMenu c={home.newOnMenu} />
         <Seasonal theme={theme} />
         <BookEvent c={home.book} />

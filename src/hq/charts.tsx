@@ -38,11 +38,11 @@ export function DailyChart({ days }: { days: Day[] }) {
   const max = Math.ceil(Math.max(...days.map((d) => Math.max(d.takings, d.prior))) / 500) * 500
   const y = (v: number) => T + (H - T - B) * (1 - v / max)
   const step = (W - L - R) / days.length
-  const bw = step - 4
+  const bw = Math.min(step - 4, 64)
   const ticks = Array.from({ length: max / 500 + 1 }, (_, i) => i * 500)
   const prior = days.map((d, i) => `${L + i * step + step / 2},${y(d.prior)}`).join(' ')
   return (
-    <svg className="hq-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Daily takings for the last 28 days compared with the previous 28 days">
+    <svg className="hq-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Daily takings compared with the period before">
       {ticks.map((t) => (
         <g key={t}>
           <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke={C.grid} />

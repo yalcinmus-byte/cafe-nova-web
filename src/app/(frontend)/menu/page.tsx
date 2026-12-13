@@ -9,6 +9,8 @@ import { Badges } from '@/components/Icons'
 export const metadata: Metadata = { title: 'Menu', description: 'Full breakfast, Turkish, lunch, drinks and kids’ menu with prices — Cafe Nova Bistro, East Twickenham.' }
 
 
+const photoOf = (i: { photo?: unknown; photoPath?: string | null }) => (typeof i.photo === 'object' && i.photo ? (i.photo as { url?: string | null }).url : null) || i.photoPath || null
+
 export default async function MenuPage() {
   const [menu, settings, svc, offers] = await Promise.all([getMenu(), getSettings(), getService(), getOffers()])
   const now = londonNow()
@@ -47,10 +49,11 @@ export default async function MenuPage() {
                     const off = offerFor(i, offers, now)
                     const price = i.price != null ? discounted(i.price, off) : null
                     return (
-                    <li key={i.id} id={i.slug} className={`menu-item ${i.available ? '' : 'is-out'}`}>
+                    <li key={i.id} id={i.slug} className={`menu-item ${i.available ? '' : 'is-out'} ${photoOf(i) ? 'has-photo' : ''}`}>
+                      {photoOf(i) && <img className="menu-item__photo" src={photoOf(i)!} alt={i.name} loading="lazy" width={320} height={213} />}
                       <div className="menu-item__top">
                         <h3>{i.badges?.includes('new') && <span className="new-flag">New</span>}{i.name}{i.localName && <span className="dish__local"> {i.localName}</span>}</h3>
-                        <span className="menu-item__price">{off && <s>{gbp(i.price)}</s>}{gbp(price)}</span>
+                        <span className="menu-item__price">{off && <s>{gbp(i.price)}</s>}{price != null ? gbp(price) : <small>At the counter</small>}</span>
                         {live && i.available && i.orderable && price != null && <AddToBasket slug={i.slug} name={i.name} price={price} compact />}
                       </div>
                       {i.description && <p>{i.description}</p>}

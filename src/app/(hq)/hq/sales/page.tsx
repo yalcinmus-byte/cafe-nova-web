@@ -1,12 +1,12 @@
 import React from 'react'
-import { getSample } from '@/hq/sample'
+import { getSample, parsePeriod } from '@/hq/sample'
 import { PageHead } from '@/hq/ui'
 import { AvgDayCard, DailyCard, HeatCard, Ideas, Kpis, MixCard } from '@/hq/sections'
 
 export const metadata = { title: 'Sales' }
 
-export default function Sales() {
-  const s = getSample()
+export default async function Sales({ searchParams }: { searchParams: Promise<{ p?: string }> }) {
+  const s = getSample(parsePeriod((await searchParams).p))
   return (
     <>
       <PageHead title="Sales" intro="Takings by day, hour and channel. Quiet days and quiet hours are where growth comes from." />

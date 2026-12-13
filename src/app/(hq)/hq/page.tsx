@@ -1,6 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
-import { getSample } from '@/hq/sample'
+import { getSample, parsePeriod } from '@/hq/sample'
 import { PageHead } from '@/hq/ui'
 import { AvgDayCard, DailyCard, Health, Ideas, Kpis, MixCard, PoundCard, TeamGrid, Urgent } from '@/hq/sections'
 
@@ -11,11 +11,11 @@ function greeting() {
   return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'
 }
 
-export default function Overview() {
-  const s = getSample()
+export default async function Overview({ searchParams }: { searchParams: Promise<{ p?: string }> }) {
+  const s = getSample(parsePeriod((await searchParams).p))
   return (
     <>
-      <PageHead title={`${greeting()}.`} intro={`How Cafe Nova is doing over the last 28 days (${s.period.label}), what needs you today, and what your AI team suggests next.`} />
+      <PageHead title={`${greeting()}.`} intro={`How Cafe Nova is doing — ${s.period.name.toLowerCase()} (${s.period.label}), what needs you today, and what your AI team suggests next.`} />
       <div className="hqd__row hqd__row--health"><Health s={s} /><Urgent s={s} /></div>
       <Kpis s={s} />
       <div className="hqd__row hqd__row--2-1"><DailyCard s={s} table={false} /><AvgDayCard s={s} /></div>

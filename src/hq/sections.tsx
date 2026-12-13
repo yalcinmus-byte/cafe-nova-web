@@ -70,9 +70,9 @@ export function Kpis({ s }: { s: Sample }) {
   const spendGrowth = +(((spend - priorSpend) / priorSpend) * 100).toFixed(1)
   return (
     <section className="hqd-kpis" aria-label="Key numbers">
-      <Card className="hqd-kpi"><span>Takings (inc. VAT)</span><b><NumberTicker value={s.takings} prefix="£" /></b><Delta v={s.growth} /><Spark values={s.days.map((d) => d.takings)} /><small>Net of VAT {gbp(s.net)}</small></Card>
-      <Card className="hqd-kpi" delay={0.04}><span>Sales (receipts)</span><b><NumberTicker value={s.tx} /></b><Delta v={txGrowth} /><Spark values={s.days.map((d) => d.tx)} /><small>{Math.round(s.tx / 28)} a day on average</small></Card>
-      <Card className="hqd-kpi" delay={0.08}><span>Average spend</span><b><NumberTicker value={+spend.toFixed(2)} decimals={2} prefix="£" /></b><Delta v={spendGrowth} /><Spark values={s.days.map((d) => d.spend)} /><small>Weekends spend more per guest</small></Card>
+      <Card className="hqd-kpi"><span>Takings (inc. VAT)</span><b><NumberTicker value={s.takings} prefix="£" /></b><Delta v={s.growth} /><Spark values={s.spark.map((d) => d.takings)} /><small>Net of VAT {gbp(s.net)}</small></Card>
+      <Card className="hqd-kpi" delay={0.04}><span>Sales (receipts)</span><b><NumberTicker value={s.tx} /></b><Delta v={txGrowth} /><Spark values={s.spark.map((d) => d.tx)} /><small>{s.period.n === 1 ? 'receipts on the day' : `${Math.round(s.tx / s.period.n)} a day on average`}</small></Card>
+      <Card className="hqd-kpi" delay={0.08}><span>Average spend</span><b><NumberTicker value={+spend.toFixed(2)} decimals={2} prefix="£" /></b><Delta v={spendGrowth} /><Spark values={s.spark.map((d) => d.spend)} /><small>Weekends spend more per guest</small></Card>
       <Card className="hqd-kpi" delay={0.12}><span>Food cost</span><b><NumberTicker value={s.pct.food} decimals={1} suffix="%" /></b><Badge s="good" text="On target" /><small>Target 28–32% of net sales</small></Card>
       <Card className="hqd-kpi" delay={0.16}><span>Staff cost</span><b><NumberTicker value={s.pct.labour} decimals={1} suffix="%" /></b><Badge s="warning" text="Above target" /><small>Target 32% or less</small></Card>
       <Card className="hqd-kpi" delay={0.2}><span>Profit (estimate)</span><b><NumberTicker value={s.profit} decimals={1} suffix="%" /></b><Badge s="warning" text="Thin" /><small>About {gbp((s.net * s.profit) / 100)} this period</small></Card>
@@ -84,9 +84,9 @@ export function DailyCard({ s, table = true }: { s: Sample; table?: boolean }) {
   return (
     <Card>
       <CardHead title="Daily takings">
-        <ul className="hq-legend hq-legend--inline"><li><i style={{ background: '#1d5a7e' }} />Last 28 days</li><li><i className="is-dash" />Previous 28 days</li></ul>
+        <ul className="hq-legend hq-legend--inline"><li><i style={{ background: '#1d5a7e' }} />{s.period.n === 1 ? 'Last 7 days' : s.period.name}</li><li><i className="is-dash" />Period before</li></ul>
       </CardHead>
-      <DailyChart days={s.days} />
+      <DailyChart days={s.period.n === 1 ? s.spark : s.days} />
       {table && (
         <details className="hqd-table">
           <summary>Show as a table</summary>
@@ -102,7 +102,7 @@ export function DailyCard({ s, table = true }: { s: Sample; table?: boolean }) {
 export function AvgDayCard({ s }: { s: Sample }) {
   return (
     <Card delay={0.05}>
-      <CardHead title="Average day"><Who slug="growth" /></CardHead>
+      <CardHead title="Average day"><span className="hqd-muted">28-day pattern</span><Who slug="growth" /></CardHead>
       <DowBars rows={s.byDow} weekendAvg={s.weekendAvg} />
       <p className="hqd-note">Monday to Wednesday is where the growth is. Each extra 15 guests on those days is about £170 a day.</p>
     </Card>
@@ -112,7 +112,7 @@ export function AvgDayCard({ s }: { s: Sample }) {
 export function HeatCard({ s }: { s: Sample }) {
   return (
     <Card>
-      <CardHead title="When the money comes in"><span className="hqd-muted">Average takings per hour</span></CardHead>
+      <CardHead title="When the money comes in"><span className="hqd-muted">Average takings per hour · 28-day pattern</span></CardHead>
       <Heatmap rows={s.heat} hours={HOURS} />
       <p className="hqd-note">Saturday 9am–12pm is the busiest window of the week. Weekday afternoons after 2pm are the quietest.</p>
     </Card>

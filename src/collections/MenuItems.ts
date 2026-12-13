@@ -8,7 +8,7 @@ export const MenuItems: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     group: 'Menu',
-    defaultColumns: ['name', 'category', 'price', 'available', 'signature'],
+    defaultColumns: ['name', 'category', 'price', 'available', 'signature', 'photoPath'],
     listSearchableFields: ['name', 'localName'],
   },
   access: { read: () => true },

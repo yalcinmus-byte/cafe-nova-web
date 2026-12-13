@@ -81,3 +81,7 @@
   .net__node--agent small, .net__node--src em { display: none; }
   .net__col:last-child { justify-items: stretch; }
 }
+
+.hqs__chips a { padding: 6px 14px; border-radius: 999px; font-size: 13px; color: #5d6e77 !important; font-weight: 600; text-decoration: none; }
+.hqs__chips a:hover { background: #f1efe8; }
+.hqs__chips a.is-on { background: var(--ink); color: #fff !important; }
