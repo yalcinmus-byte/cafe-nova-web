@@ -66,6 +66,6 @@ export default buildConfig({
   sharp,
   plugins: [
     // Uploaded photos go to Vercel Blob when its token is set (online); on a laptop they stay in /media.
-    vercelBlobStorage({ enabled: !!process.env.BLOB_READ_WRITE_TOKEN, collections: { media: true, documents: true }, token: process.env.BLOB_READ_WRITE_TOKEN }),
+    vercelBlobStorage({ enabled: !!process.env.BLOB_READ_WRITE_TOKEN, collections: { media: true, documents: true }, token: process.env.BLOB_READ_WRITE_TOKEN, addRandomSuffix: true, clientUploads: true }),
   ],
 })

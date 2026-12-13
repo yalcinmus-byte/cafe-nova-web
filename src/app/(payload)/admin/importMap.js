@@ -25,10 +25,10 @@ import { Icon as Icon_e7bd77da3186b43b37d9ef658548455c } from '@/admin/Logo'
 import { Logo as Logo_e7bd77da3186b43b37d9ef658548455c } from '@/admin/Logo'
 import { Today as Today_a2caee4c141b58d55f8f900ffc8d6f55 } from '@/admin/Today'
 import { NovaNav as NovaNav_1b44dd61519c12ae48162a6e35139e07 } from '@/admin/NovaNav'
+import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
 import { Kitchen as Kitchen_a0fc762d6cebbed32090e944cb933f41 } from '@/admin/Kitchen'
 import { Bookings as Bookings_40acdd30a866fefb120c9dce4ccdb2ec } from '@/admin/Bookings'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
-import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
@@ -59,8 +59,8 @@ export const importMap = {
   "@/admin/Logo#Logo": Logo_e7bd77da3186b43b37d9ef658548455c,
   "@/admin/Today#Today": Today_a2caee4c141b58d55f8f900ffc8d6f55,
   "@/admin/NovaNav#NovaNav": NovaNav_1b44dd61519c12ae48162a6e35139e07,
+  "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e,
   "@/admin/Kitchen#Kitchen": Kitchen_a0fc762d6cebbed32090e944cb933f41,
   "@/admin/Bookings#Bookings": Bookings_40acdd30a866fefb120c9dce4ccdb2ec,
-  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
-  "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e
+  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }
