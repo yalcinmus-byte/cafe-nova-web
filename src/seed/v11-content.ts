@@ -20,7 +20,7 @@ const PHOTOS: Record<string, { photoPath: string; signature?: boolean; inShop?: 
 const CAKES: [string, string, string][] = [
   ['Red Velvet Cake', 'A slice from the counter, served with cream.', 'cake-red-velvet.webp'],
   ['Carrot Cake', 'A slice from the counter, served with cream.', 'cake-carrot.webp'],
-  ['Cupcakes', 'Baked and decorated in small batches — ask what’s on today.', 'cupcakes.webp'],
+  ['Cupcakes', 'Baked and decorated in small batches — ask what’s on today.', 'cupcakes-v2.webp'],
   ['Cake of the Day', 'The counter changes through the week. Lovely with a latte.', 'cake-berry.webp'],
 ]
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
