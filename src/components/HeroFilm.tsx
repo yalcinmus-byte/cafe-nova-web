@@ -2,23 +2,32 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 
-const DURATION = 34.5
+const DURATION = 36.12
 const CHAPTERS = [
   { id: 'kitchen', label: 'Kitchen', at: 0 },
-  { id: 'beans', label: 'Beans', at: 8.4 },
-  { id: 'espresso', label: 'Espresso', at: 15 },
-  { id: 'latte', label: 'Latte', at: 20 },
-  { id: 'river', label: 'River', at: 25 },
+  { id: 'beans', label: 'Beans', at: 9 },
+  { id: 'espresso', label: 'Espresso', at: 18.4 },
+  { id: 'latte', label: 'Latte', at: 23 },
+  { id: 'river', label: 'River', at: 31.6 },
 ]
 type Line = { from: number; to: number; title: string; body?: string; cta?: boolean; center?: boolean }
 const LINES: Line[] = [
-  { from: 2.6, to: 8.0, title: 'Sourdough, smashed avocado and two poached eggs.', body: 'Cooked to order in our kitchen, every morning from eight.' },
-  { from: 8.4, to: 14.8, title: 'Coffee from Alchemy.', body: 'Speciality beans, roasted by hand in London.', center: true },
-  { from: 15.4, to: 19.8, title: 'Pulled for you, not before.' },
-  { from: 20.6, to: 24.6, title: 'A little milk. A little patience.', body: 'Organic milk from Waitrose, steamed for every cup.' },
-  { from: 26, to: 30.6, title: 'Breakfast first. Then the river.' },
-  { from: 31, to: 34.6, title: 'A short walk from Richmond Bridge.', cta: true },
+  { from: 2.8, to: 8.2, title: 'Sourdough, smashed avocado and two poached eggs.', body: 'Cooked to order in our kitchen, every morning.' },
+  { from: 10.4, to: 15, title: 'First, the beans.' },
+  { from: 18.7, to: 22.4, title: 'Coffee from Alchemy.', body: 'Speciality beans, roasted by hand in London. Pulled for you, not before.' },
+  { from: 23.4, to: 27.4, title: 'A little milk. A little patience.', body: 'Organic milk from Waitrose, steamed for every cup.' },
+  { from: 28.6, to: 31.4, title: 'Breakfast first. Then the river.' },
+  { from: 32.2, to: 37, title: 'A short walk from Richmond Bridge.', cta: true },
 ]
+/* Narrow screens show about a quarter of the frame, so the crop follows the subject: [film second, object-position x %]. */
+const FOCUS = [[0, 71], [4.5, 74], [8.4, 74], [11, 72], [14, 85], [16, 80], [18, 62], [22.4, 64], [25, 67], [26.5, 62], [28, 50], [30, 50], [32.5, 58], [37, 42]]
+const focusAt = (t: number) => {
+  const i = FOCUS.findIndex(([at]) => at > t)
+  if (i < 1) return i === 0 ? FOCUS[0][1] : FOCUS[FOCUS.length - 1][1]
+  const [a, x] = FOCUS[i - 1]
+  const [b, y] = FOCUS[i]
+  return x + ((y - x) * (t - a)) / (b - a)
+}
 
 type Caption = { from: number; to: number; title: string; body?: string | null; cta?: boolean | null; center?: boolean | null }
 
@@ -37,8 +46,8 @@ export function HeroFilm({ orderLive, title, text, captions }: { orderLive: bool
     if (!v || !s || mq.matches) return
     const size = window.innerWidth < 760 ? '960' : '1280'
     const webm = v.canPlayType('video/webm; codecs="vp9"') !== ''
-    v.src = `/film/hero-${size}.${webm ? 'webm' : 'mp4'}`
-    v.onerror = () => { if (v.src.endsWith('.webm')) { v.src = `/film/hero-${size}.mp4`; v.load() } }
+    v.src = `/film/hero2-${size}.${webm ? 'webm' : 'mp4'}`
+    v.onerror = () => { if (v.src.endsWith('.webm')) { v.src = `/film/hero2-${size}.mp4`; v.load() } }
     v.load()
     let target = 0
     let current = 0
@@ -53,6 +62,8 @@ export function HeroFilm({ orderLive, title, text, captions }: { orderLive: bool
       current += (target - current) * 0.12
       if (Math.abs(target - current) < 0.002) current = target
       if (v.readyState >= 2 && Math.abs(v.currentTime - current) > 0.016) v.currentTime = current
+      if (window.innerWidth <= 900) v.style.objectPosition = `${focusAt(current).toFixed(1)}% 50%`
+      else v.style.objectPosition = ''
       setT(current)
       document.documentElement.style.setProperty('--film-p', String(current / DURATION))
       raf = requestAnimationFrame(loop)
@@ -86,7 +97,7 @@ export function HeroFilm({ orderLive, title, text, captions }: { orderLive: bool
   if (reduced) {
     return (
       <section className="film film--static" aria-label="Good morning at Cafe Nova">
-        <img src="/film/hero-poster.webp" alt="Toasted sourdough, avocado and two poached eggs floating above a blue plate in a sunlit kitchen" />
+        <img src="/film/hero2-poster.webp" alt="Sourdough toast with avocado and two poached eggs landing on a blue plate in a warm, dark kitchen" />
         <HeroCopy orderLive={orderLive} title={title} text={text} />
         <ol className="film__static-lines">
           {lines.map((l) => <li key={l.title}><b>{l.title}</b> {l.body}</li>)}
@@ -98,7 +109,7 @@ export function HeroFilm({ orderLive, title, text, captions }: { orderLive: bool
   return (
     <section ref={section} className="film" aria-label="Good morning at Cafe Nova — a scroll-controlled film">
       <div className="film__stage">
-        <video ref={video} className="film__video" poster="/film/hero-poster.webp" muted playsInline preload="auto" aria-hidden="true" />
+        <video ref={video} className="film__video" poster="/film/hero2-poster.webp" muted playsInline preload="auto" aria-hidden="true" />
         <div className="film__shade" />
         <div className="film__hero" style={{ opacity: heroOut, transform: `translateY(${(1 - heroOut) * -24}px)`, pointerEvents: heroOut > 0.3 ? 'auto' : 'none' }}>
           <HeroCopy orderLive={orderLive} title={title} text={text} />

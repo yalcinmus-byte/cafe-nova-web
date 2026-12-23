@@ -17,7 +17,7 @@ Reset the demo content: `npx payload run src/seed/seed.ts`
 | Path | What |
 |---|---|
 | `src/components/HeroFilm.tsx` | Scroll-scrubbed hero film (34.5 s), scene captions, chapter dots, reduced-motion fallback |
-| `public/film/` | `hero-1280/960` in WebM (VP9) + MP4 (H.264), 6-frame keyframe interval for smooth reverse scrubbing; poster |
+| `public/film/` | `hero2-1280/960` (36 s, December 2026 film) in WebM (VP9) + MP4 (H.264), 8-frame keyframe interval for smooth reverse scrubbing; poster |
 | `src/app/(frontend)/` | Home, `/menu`, `/events`, `/visit`, `/order?add=slug:qty`, `/llms.txt`, `/api/v1/menu`, `/api/v1/status` |
 | `src/collections/` | Dishes, Menu sections, Festive & events, Seasonal themes (auto on/off), Photos, Team |
 | `src/globals/` | **Service control** (pause all, website orders, collection, delivery, coffee shop, delivery-app links) and **Café details** |

@@ -11,6 +11,7 @@ import * as migration_20261025_214802_v10_offers_allergy_partners from './202610
 import * as migration_20261213_141500_v11_real_photos_counter from './20261213_141500_v11_real_photos_counter';
 import * as migration_20261213_144500_v12_matched_photos from './20261213_144500_v12_matched_photos';
 import * as migration_20261213_152500_v13_restore_photos from './20261213_152500_v13_restore_photos';
+import * as migration_20261223_175500_v14_hero_film from './20261223_175500_v14_hero_film';
 
 export const migrations = [
   {
@@ -77,5 +78,10 @@ export const migrations = [
     up: migration_20261213_152500_v13_restore_photos.up,
     down: migration_20261213_152500_v13_restore_photos.down,
     name: '20261213_152500_v13_restore_photos'
+  },
+  {
+    up: migration_20261223_175500_v14_hero_film.up,
+    down: migration_20261223_175500_v14_hero_film.down,
+    name: '20261223_175500_v14_hero_film'
   },
 ];

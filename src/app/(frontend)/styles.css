@@ -100,8 +100,8 @@ main:has(> .film) { padding-top: 0; }
 .hero-copy h1 { font-size: clamp(48px, 7.4vw, 104px); font-weight: 400; letter-spacing: -0.03em; }
 .hero-copy p { font-size: clamp(17px, 1.5vw, 20px); max-width: 30em; margin: 22px 0 0; color: rgba(245,246,241,.88); }
 .hero-copy__ctas, .film__ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
-.film__line { width: min(980px, calc(100% - 48px)); }
-.film__line-title { font-family: var(--f-display); font-size: clamp(48px, 7.4vw, 104px); font-weight: 400; line-height: 1.02; margin: 0; letter-spacing: -0.03em; text-wrap: balance; }
+.film__line { width: min(620px, calc(100% - 48px)); }
+.film__line-title { font-family: var(--f-display); font-size: clamp(40px, 5vw, 76px); font-weight: 400; line-height: 1.04; margin: 0; letter-spacing: -0.03em; text-wrap: balance; }
 .film__line--center { left: 50%; bottom: auto; top: 50%; translate: -50% -50%; text-align: center; width: min(1200px, calc(100% - 48px)); }
 .film__line--center .film__line-title { font-size: clamp(56px, 9vw, 140px); }
 .film__line--center .film__line-body { margin-inline: auto; font-size: clamp(18px, 1.6vw, 22px); }
@@ -258,7 +258,7 @@ html:not([data-theme='everyday']) .film__chapters button.is-active .film__dot { 
 @media (max-width: 900px) {
   .film { height: 700vh; }
   .film__video { object-position: 80% 50%; }
-  .film__shade { background: linear-gradient(0deg, rgba(10,18,24,.85) 0%, rgba(10,18,24,.4) 45%, rgba(10,18,24,.1) 70%); }
+  .film__shade { background: linear-gradient(0deg, rgba(10,18,24,.9) 0%, rgba(10,18,24,.56) 42%, rgba(10,18,24,.1) 72%); }
   .film__hero, .film__line { bottom: 10vh; }
   .film__line--center { bottom: auto; }
   .film__chapters { bottom: auto; top: calc(var(--banner-h) + 84px); transform: none; flex-direction: row; right: 24px; gap: 10px; }

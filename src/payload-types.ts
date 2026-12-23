@@ -1487,7 +1487,7 @@ export interface Homepage {
     title?: string | null;
     text?: string | null;
     /**
-     * Text over the scroll film. Times are seconds in the film (0–34).
+     * Text over the scroll film. Times are seconds in the film (0–36).
      */
     captions?:
       | {
