@@ -4,7 +4,7 @@ import { Header, Footer } from '@/components/Chrome'
 import { getPosts, getSettings } from '@/lib/data'
 import type { Media } from '@/payload-types'
 
-export const metadata: Metadata = { title: 'Journal', description: 'Notes from Cafe Nova Bistro: our story, seasonal menus and mornings by Richmond Bridge.' }
+export const metadata: Metadata = { alternates: { canonical: '/blog' }, title: 'Journal', description: 'Notes from Cafe Nova Bistro: our story, seasonal menus and mornings by Richmond Bridge.' }
 
 export default async function BlogPage() {
   const [s, posts] = await Promise.all([getSettings(), getPosts()])

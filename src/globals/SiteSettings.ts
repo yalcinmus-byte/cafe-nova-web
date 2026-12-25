@@ -1,5 +1,8 @@
 import type { GlobalConfig } from 'payload'
 
+const hhmm = (v: string | null | undefined, { siblingData }: { siblingData: unknown }) =>
+  (siblingData as { closed?: boolean })?.closed || /^([01]\d|2[0-3]):[0-5]\d$/.test(v ?? '') || 'Use 24-hour time, e.g. 09:00'
+
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: 'Café details',
@@ -15,6 +18,21 @@ export const SiteSettings: GlobalConfig = {
       type: 'array',
       labels: { singular: 'Opening hours line', plural: 'Opening hours' },
       fields: [{ type: 'row', fields: [{ name: 'days', type: 'text', required: true }, { name: 'time', type: 'text', required: true }] }],
+    },
+    {
+      name: 'specialDays',
+      type: 'array',
+      labels: { singular: 'Special day', plural: 'Special days & closures' },
+      admin: { description: 'Bank holidays, closures and shorter days. Shown under the opening hours, and online ordering follows them: a closed day takes no orders. Christmas Day is treated as closed unless you add it here with opening times.' },
+      fields: [
+        { type: 'row', fields: [
+          { name: 'date', type: 'date', required: true, admin: { width: '25%', date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMM yyyy' } } },
+          { name: 'label', type: 'text', admin: { width: '30%', placeholder: 'e.g. Boxing Day' } },
+          { name: 'closed', type: 'checkbox', label: 'Closed all day', defaultValue: true, admin: { width: '15%' } },
+          { name: 'opens', type: 'text', admin: { width: '15%', placeholder: '09:00', condition: (_, r) => !r?.closed }, validate: hhmm },
+          { name: 'closes', type: 'text', admin: { width: '15%', placeholder: '15:00', condition: (_, r) => !r?.closed }, validate: hhmm },
+        ] },
+      ],
     },
     {
       name: 'whatsapp',

@@ -3,6 +3,8 @@ import { NovaLogo } from './NovaLogo'
 import { SiteHeader } from './SiteHeader'
 import { BrandIcon } from './BrandIcon'
 import { HygieneRating } from './HygieneRating'
+import { Hours } from './Hours'
+import type { SpecialDay } from '@/lib/hours'
 
 
 export function Wordmark({ light = false }: { light?: boolean }) {
@@ -15,7 +17,7 @@ export function Header({ overlay = false }: { overlay?: boolean; banner?: string
   return <SiteHeader overlay={overlay} />
 }
 
-type Settings = { address?: string | null; hours?: { days: string; time: string }[] | null; phone?: string | null; links?: Record<string, string | null | undefined> | null }
+type Settings = { address?: string | null; hours?: { days: string; time: string }[] | null; specialDays?: SpecialDay[] | null; phone?: string | null; links?: Record<string, string | null | undefined> | null }
 
 const MAP_SRC = 'https://www.google.com/maps?q=Cafe+Nova+Bistro,+424+Richmond+Road,+Twickenham+TW1+2EB&output=embed'
 
@@ -47,7 +49,7 @@ export function Footer({ s }: { s: Settings; map?: boolean }) {
           <h2>Visit us</h2>
           <address>{s.address?.split('\n').map((x) => <span key={x}>{x}<br /></span>)}</address>
           {s.phone && <p><a href={`tel:${s.phone.replace(/\s/g, '')}`}>{s.phone}</a></p>}
-          <ul className="hours">{s.hours?.map((h) => <li key={h.days}><span>{h.days}</span><span>{h.time}</span></li>)}</ul>
+          <Hours s={s} />
         </div>
         <div className="site-footer__map">
           <iframe title="Map showing Cafe Nova Bistro on Richmond Road, East Twickenham" src={MAP_SRC} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />

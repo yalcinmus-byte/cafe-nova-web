@@ -5,7 +5,7 @@ import { OrderApp } from '@/components/OrderApp'
 import { DeliveryApps } from '@/components/DeliveryApps'
 import { db, getService, getSettings, orderingState } from '@/lib/data'
 
-export const metadata: Metadata = { title: 'Order online', description: 'Order breakfast, lunch and coffee from Cafe Nova Bistro for collection or local delivery in East Twickenham, Richmond and St Margarets.' }
+export const metadata: Metadata = { alternates: { canonical: '/order' }, title: 'Order online', description: 'Order breakfast, lunch and coffee from Cafe Nova Bistro for collection or local delivery in East Twickenham, Richmond and St Margarets.' }
 
 /** Accepts assistant-built baskets: /order?add=turkish-eggs:1,latte:2 */
 export default async function OrderPage({ searchParams }: { searchParams: Promise<{ add?: string; cancelled?: string }> }) {

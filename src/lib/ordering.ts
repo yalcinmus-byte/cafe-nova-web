@@ -1,6 +1,7 @@
 import 'server-only'
 import crypto from 'node:crypto'
 import type { Payload } from 'payload'
+import { specialOn, specialText } from './hours'
 
 type Svc = {
   firstSlot?: string | null; weekendFirstSlot?: string | null; lastSlot?: string | null; prepMinutes?: number | null; slotCapacity?: number | null
@@ -36,8 +37,15 @@ export async function todaysSlots(payload: Payload, svc: Svc, now = new Date()):
   const day = londonDateParts(now)
   const weekday = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'short' }).format(now)
   const weekend = weekday === 'Sat' || weekday === 'Sun'
-  const first = londonInstant(day, (weekend ? svc.weekendFirstSlot : svc.firstSlot) || (weekend ? '08:30' : '07:30'))
-  const last = londonInstant(day, svc.lastSlot || '16:15')
+  let first = londonInstant(day, (weekend ? svc.weekendFirstSlot : svc.firstSlot) || (weekend ? '08:30' : '07:30'))
+  let last = londonInstant(day, svc.lastSlot || '16:15')
+  // Special days from Café details: closed = no slots; shorter days = first order 30 min after opening, last 45 min before closing.
+  const special = specialOn((await payload.findGlobal({ slug: 'site-settings', depth: 0 })).specialDays, day)
+  if (special) {
+    if (specialText(special) === 'Closed') return []
+    first = new Date(londonInstant(day, special.opens!).getTime() + 30 * 60000)
+    last = new Date(londonInstant(day, special.closes!).getTime() - 45 * 60000)
+  } else if (day.endsWith('-12-25')) return []
   const earliest = new Date(now.getTime() + (svc.prepMinutes ?? 20) * 60000)
   const slots: Date[] = []
   for (let t = first.getTime(); t <= last.getTime(); t += 15 * 60000) if (t >= earliest.getTime()) slots.push(new Date(t))

@@ -12,6 +12,8 @@ import * as migration_20261213_141500_v11_real_photos_counter from './20261213_1
 import * as migration_20261213_144500_v12_matched_photos from './20261213_144500_v12_matched_photos';
 import * as migration_20261213_152500_v13_restore_photos from './20261213_152500_v13_restore_photos';
 import * as migration_20261223_175500_v14_hero_film from './20261223_175500_v14_hero_film';
+import * as migration_20261223_190000_v15_hero_film_timing from './20261223_190000_v15_hero_film_timing';
+import * as migration_20261225_173804_v16_photos_special_days from './20261225_173804_v16_photos_special_days';
 
 export const migrations = [
   {
@@ -62,26 +64,36 @@ export const migrations = [
   {
     up: migration_20261025_214802_v10_offers_allergy_partners.up,
     down: migration_20261025_214802_v10_offers_allergy_partners.down,
-    name: '20261025_214802_v10_offers_allergy_partners'
+    name: '20261025_214802_v10_offers_allergy_partners',
   },
   {
     up: migration_20261213_141500_v11_real_photos_counter.up,
     down: migration_20261213_141500_v11_real_photos_counter.down,
-    name: '20261213_141500_v11_real_photos_counter'
+    name: '20261213_141500_v11_real_photos_counter',
   },
   {
     up: migration_20261213_144500_v12_matched_photos.up,
     down: migration_20261213_144500_v12_matched_photos.down,
-    name: '20261213_144500_v12_matched_photos'
+    name: '20261213_144500_v12_matched_photos',
   },
   {
     up: migration_20261213_152500_v13_restore_photos.up,
     down: migration_20261213_152500_v13_restore_photos.down,
-    name: '20261213_152500_v13_restore_photos'
+    name: '20261213_152500_v13_restore_photos',
   },
   {
     up: migration_20261223_175500_v14_hero_film.up,
     down: migration_20261223_175500_v14_hero_film.down,
-    name: '20261223_175500_v14_hero_film'
+    name: '20261223_175500_v14_hero_film',
+  },
+  {
+    up: migration_20261223_190000_v15_hero_film_timing.up,
+    down: migration_20261223_190000_v15_hero_film_timing.down,
+    name: '20261223_190000_v15_hero_film_timing',
+  },
+  {
+    up: migration_20261225_173804_v16_photos_special_days.up,
+    down: migration_20261225_173804_v16_photos_special_days.down,
+    name: '20261225_173804_v16_photos_special_days'
   },
 ];

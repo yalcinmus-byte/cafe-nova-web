@@ -1410,6 +1410,19 @@ export interface SiteSetting {
       }[]
     | null;
   /**
+   * Bank holidays, closures and shorter days. Shown under the opening hours, and online ordering follows them: a closed day takes no orders. Christmas Day is treated as closed unless you add it here with opening times.
+   */
+  specialDays?:
+    | {
+        date: string;
+        label?: string | null;
+        closed?: boolean | null;
+        opens?: string | null;
+        closes?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Round WhatsApp button fixed at the bottom-right of every page.
    */
   whatsapp?: {
@@ -1708,6 +1721,16 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | {
         days?: T;
         time?: T;
+        id?: T;
+      };
+  specialDays?:
+    | T
+    | {
+        date?: T;
+        label?: T;
+        closed?: T;
+        opens?: T;
+        closes?: T;
         id?: T;
       };
   whatsapp?:

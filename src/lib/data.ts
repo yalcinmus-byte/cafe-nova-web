@@ -124,7 +124,8 @@ export const getShopItems = cache(async () => {
   const p = await db()
   const r = await p.find({ collection: 'menu-items', where: { inShop: { equals: true }, available: { equals: true }, price: { exists: true } }, limit: 24, depth: 1, sort: 'order' })
   const rank = (d: (typeof r.docs)[number]) => { const c = typeof d.category === 'object' ? (d.category as MenuCategory) : null; return (c?.order ?? 99) * 100 + (d.order ?? 0) }
-  return r.docs.sort((a, b) => rank(a) - rank(b)).map((d) => {
+  const pic = (d: (typeof r.docs)[number]) => (d.photo || d.photoPath ? 0 : 1)
+  return r.docs.sort((a, b) => pic(a) - pic(b) || rank(a) - rank(b)).map((d) => {
     const c = typeof d.category === 'object' ? (d.category as MenuCategory) : null
     const m = typeof d.photo === 'object' && d.photo ? (d.photo as { url?: string | null }) : null
     return { id: d.id, categoryId: c?.id ?? null, slug: d.slug, name: d.name, localName: d.localName, description: d.description, price: d.price!, photo: m?.url || d.photoPath || null, group: c?.group ?? 'breakfast', category: c?.name ?? '', diet: d.dietary ?? [], badges: d.badges ?? [] }
@@ -140,7 +141,9 @@ export const getHomeEvents = cache(async () => {
   const p = await db()
   const now = new Date().toISOString()
   const r = await p.find({ collection: 'events', sort: 'startsAt', limit: 12, depth: 0, where: { and: [{ or: [{ endsAt: { greater_than: now } }, { startsAt: { greater_than: now } }] }, { highlight: { equals: true } }] } })
-  const nova = r.docs.filter((e) => e.kind !== 'nearby').slice(0, 4)
+  // The very next event at the café always shows, highlighted or not.
+  const next = (await p.find({ collection: 'events', sort: 'startsAt', limit: 1, depth: 0, where: { and: [{ startsAt: { greater_than: now } }, { kind: { not_equals: 'nearby' } }] } })).docs
+  const nova = [...r.docs.filter((e) => e.kind !== 'nearby'), ...next.filter((n) => !r.docs.some((e) => e.id === n.id))].sort((a, b) => a.startsAt.localeCompare(b.startsAt)).slice(0, 4)
   const near = r.docs.filter((e) => e.kind === 'nearby').slice(0, 4)
   return [...nova, ...near]
 })

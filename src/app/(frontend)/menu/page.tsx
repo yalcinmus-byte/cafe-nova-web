@@ -5,8 +5,9 @@ import { getMenu, getOffers, getService, getSettings, gbp, orderingState } from 
 import { discounted, isLive, londonNow, offerFor, schedule } from '@/lib/offers'
 import { AddToBasket, BasketBar } from '@/components/AddToBasket'
 import { Badges } from '@/components/Icons'
+import { MenuPhoto } from '@/components/MenuPhoto'
 
-export const metadata: Metadata = { title: 'Menu', description: 'Full breakfast, Turkish, lunch, drinks and kids’ menu with prices — Cafe Nova Bistro, East Twickenham.' }
+export const metadata: Metadata = { alternates: { canonical: '/menu' }, title: 'Menu', description: 'Full breakfast, Turkish, lunch, drinks and kids’ menu with prices — Cafe Nova Bistro, East Twickenham.' }
 
 
 const photoOf = (i: { photo?: unknown; photoPath?: string | null }) => (typeof i.photo === 'object' && i.photo ? (i.photo as { url?: string | null }).url : null) || i.photoPath || null
@@ -50,7 +51,7 @@ export default async function MenuPage() {
                     const price = i.price != null ? discounted(i.price, off) : null
                     return (
                     <li key={i.id} id={i.slug} className={`menu-item ${i.available ? '' : 'is-out'} ${photoOf(i) ? 'has-photo' : ''}`}>
-                      {photoOf(i) && <img className="menu-item__photo" src={photoOf(i)!} alt={i.name} loading="lazy" width={320} height={213} />}
+                      {photoOf(i) && <MenuPhoto src={photoOf(i)!} name={i.name} description={i.description} />}
                       <div className="menu-item__top">
                         <h3>{i.badges?.includes('new') && <span className="new-flag">New</span>}{i.name}{i.localName && <span className="dish__local"> {i.localName}</span>}</h3>
                         <span className="menu-item__price">{off && <s>{gbp(i.price)}</s>}{price != null ? gbp(price) : <small>At the counter</small>}</span>

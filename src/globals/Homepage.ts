@@ -23,12 +23,12 @@ export const Homepage: GlobalConfig = {
         name: 'captions', type: 'array', labels: { singular: 'Caption', plural: 'Film captions' },
         admin: { description: 'Text over the scroll film. Times are seconds in the film (0–36).' },
         defaultValue: [
-          { from: 2.8, to: 8.2, title: 'Sourdough, smashed avocado and two poached eggs.', body: 'Cooked to order in our kitchen, every morning.' },
-          { from: 10.4, to: 15, title: 'First, the beans.' },
-          { from: 18.7, to: 22.4, title: 'Coffee from Alchemy.', body: 'Speciality beans, roasted by hand in London. Pulled for you, not before.' },
-          { from: 23.4, to: 27.4, title: 'A little milk. A little patience.', body: 'Organic milk from Waitrose, steamed for every cup.' },
-          { from: 28.6, to: 31.4, title: 'Breakfast first. Then the river.' },
-          { from: 32.2, to: 37, title: 'A short walk from Richmond Bridge.', cta: true },
+          { from: 2.6, to: 7, title: 'Sourdough, smashed avocado and two poached eggs.', body: 'Cooked to order in our kitchen, every morning.' },
+          { from: 11.9, to: 15.9, title: 'First, the beans.' },
+          { from: 19.7, to: 22.6, title: 'Coffee from Alchemy.', body: 'Speciality beans, roasted by hand in London. Pulled for you, not before.' },
+          { from: 24, to: 27.2, title: 'A little milk. A little patience.', body: 'Organic milk from Waitrose, steamed for every cup.' },
+          { from: 29, to: 31.4, title: 'Breakfast first. Then the river.' },
+          { from: 32.4, to: 38, title: 'A short walk from Richmond Bridge.', cta: true },
         ],
         fields: [
           { type: 'row', fields: [{ name: 'from', type: 'number', required: true }, { name: 'to', type: 'number', required: true }, { name: 'center', type: 'checkbox', label: 'Big & centred' }, { name: 'cta', type: 'checkbox', label: 'Show buttons' }] },

@@ -16,8 +16,8 @@ Reset the demo content: `npx payload run src/seed/seed.ts`
 ## What's inside
 | Path | What |
 |---|---|
-| `src/components/HeroFilm.tsx` | Scroll-scrubbed hero film (34.5 s), scene captions, chapter dots, reduced-motion fallback |
-| `public/film/` | `hero2-1280/960` (36 s, December 2026 film) in WebM (VP9) + MP4 (H.264), 8-frame keyframe interval for smooth reverse scrubbing; poster |
+| `src/components/HeroFilm.tsx` | Scroll-scrubbed hero film (36.4 s), scene captions, chapter dots, reduced-motion fallback |
+| `public/film/` | `hero4-1280/960` (36 s, December 2026 film) in WebM (VP9) + MP4 (H.264), 8-frame keyframe interval for smooth reverse scrubbing; poster |
 | `src/app/(frontend)/` | Home, `/menu`, `/events`, `/visit`, `/order?add=slug:qty`, `/llms.txt`, `/api/v1/menu`, `/api/v1/status` |
 | `src/collections/` | Dishes, Menu sections, Festive & events, Seasonal themes (auto on/off), Photos, Team |
 | `src/globals/` | **Service control** (pause all, website orders, collection, delivery, coffee shop, delivery-app links) and **Café details** |
@@ -29,3 +29,11 @@ Reset the demo content: `npx payload run src/seed/seed.ts`
 - Media: Supabase Storage via `@payloadcms/storage-s3`.
 - Hosting: Vercel (region lhr1); domain `cafenovabistro.co.uk` via Cloudflare DNS.
 - Ordering: Stripe checkout + kitchen screen (planned for 4 Jan 2027). Today `/order` shows the basket and points to the counter/delivery apps.
+
+## Dish photos
+
+`public/img/meals/<dish-slug>.webp` in three widths (`-480`, `-900`, full 1400 px). `src/components/Photo.tsx` picks the right one. They were re-shot in one studio look with Muse Image 2 from photos of the café's own plates (December 2026). A photo uploaded in the CMS always replaces them.
+
+## Holiday hours
+
+CMS → Settings → Café details → Special days & closures. They show under the opening hours, in search data and for assistants, and online ordering follows them.

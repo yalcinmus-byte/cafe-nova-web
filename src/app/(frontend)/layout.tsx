@@ -7,6 +7,8 @@ import { getActiveTheme, getSettings } from '@/lib/data'
 import { SeasonArt } from '@/components/HomeSections'
 import { CartDrawer } from '@/components/CartDrawer'
 import { BrandIcon } from '@/components/BrandIcon'
+import { specialOn, specialText } from '@/lib/hours'
+import { londonNow } from '@/lib/offers'
 import './styles.css'
 
 
@@ -15,7 +17,8 @@ export const metadata: Metadata = {
   title: { default: 'Cafe Nova Bistro, East Twickenham — breakfast & lunch by Richmond Bridge', template: '%s · Cafe Nova Bistro, East Twickenham' },
   description: 'British and Turkish breakfasts, proper lunches and Alchemy coffee, cooked fresh at 424 Richmond Road, East Twickenham — a short walk from Richmond Bridge.',
   icons: { icon: '/brand/nova-icon.svg' },
-  openGraph: { type: 'website', siteName: 'Cafe Nova Bistro', locale: 'en_GB', images: ['/img/place/drone.webp'] },
+  openGraph: { type: 'website', siteName: 'Cafe Nova Bistro', locale: 'en_GB', images: [{ url: '/img/og.jpg', width: 1200, height: 630, alt: 'Breakfast at Cafe Nova Bistro, East Twickenham' }] },
+  twitter: { card: 'summary_large_image' },
 }
 
 export const dynamic = 'force-dynamic'
@@ -23,7 +26,9 @@ export const dynamic = 'force-dynamic'
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [theme, settings] = await Promise.all([getActiveTheme(), getSettings()])
   const style = theme?.accent ? ({ '--accent': theme.accent, '--banner-bg': theme.accent, '--banner-fg': '#fff' } as React.CSSProperties) : undefined
-  const bannerText = settings.announcement || theme?.banner
+  const today = specialOn(settings.specialDays, londonNow().date)
+  const closedToday = today && specialText(today) === 'Closed' ? `We’re closed today${today.label ? ` for ${today.label}` : ''}. See you soon.` : null
+  const bannerText = closedToday || settings.announcement || theme?.banner
   const decor = theme?.decor && theme.decor !== 'none' ? theme.decor : undefined
   return (
     <html lang="en-GB" style={style} data-theme={theme?.name?.toLowerCase() ?? 'everyday'} data-decor={decor ?? 'none'} className={bannerText ? 'has-banner' : undefined}>
@@ -32,7 +37,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {bannerText && (
           <div className="banner" role="note">
             {decor && <SeasonArt decor={decor} small />}
-            {theme?.bannerLink && !settings.announcement ? <a href={theme.bannerLink}>{bannerText}</a> : <span>{bannerText}</span>}
+            {theme?.bannerLink && !settings.announcement && !closedToday ? <a href={theme.bannerLink}>{bannerText}</a> : <span>{bannerText}</span>}
           </div>
         )}
         {children}

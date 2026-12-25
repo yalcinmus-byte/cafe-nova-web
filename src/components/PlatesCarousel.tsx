@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 import { AddToBasket } from './AddToBasket'
+import { Photo } from './Photo'
 
 export type Plate = { id: string | number; slug: string; name: string; localName?: string | null; description?: string | null; price?: number | null; photo: string; alt: string }
 
@@ -69,7 +70,7 @@ export function PlatesCarousel({ plates, orderLive, head }: { plates: Plate[]; o
             {plates.map((d, i) => (
               <li key={d.id} className="plate">
                 <Link href={`/menu#${d.slug}`} className="plate__link">
-                  <span className="plate__img"><img src={d.photo} alt={d.alt} loading={i < 3 ? 'eager' : 'lazy'} /></span>
+                  <span className="plate__img"><Photo src={d.photo} alt={d.alt} sizes="(max-width: 900px) 80vw, 400px" /></span>
                   <span className="plate__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   <span className="plate__body">
                     <span className="plate__name">{d.name}</span>

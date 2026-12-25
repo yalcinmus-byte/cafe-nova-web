@@ -4,7 +4,7 @@ import { EnquiryForm } from '@/components/EnquiryForm'
 import { BookingCalendar } from '@/components/BookingCalendar'
 import { getPages, getSettings } from '@/lib/data'
 
-export const metadata: Metadata = { title: 'Private hire & events', description: 'Hire Cafe Nova Bistro in the evening for birthdays, team parties, talks and match nights — with sound system, microphone, projector and big-screen TV. East Twickenham, by Richmond Bridge.' }
+export const metadata: Metadata = { alternates: { canonical: '/private-hire' }, title: 'Private hire & events', description: 'Hire Cafe Nova Bistro in the evening for birthdays, team parties, talks and match nights — with sound system, microphone, projector and big-screen TV. East Twickenham, by Richmond Bridge.' }
 
 export default async function PrivateHirePage() {
   const [s, pages] = await Promise.all([getSettings(), getPages()])

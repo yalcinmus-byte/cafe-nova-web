@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Header, Footer } from '@/components/Chrome'
+import { Hours } from '@/components/Hours'
 import { EnquiryForm } from '@/components/EnquiryForm'
 import { getJobs, getPages, getSettings } from '@/lib/data'
 
-export const metadata: Metadata = { title: 'Careers', description: 'Jobs at Cafe Nova Bistro in East Twickenham: barista, breakfast chef, front of house and kitchen roles in a friendly, family-run café.' }
+export const metadata: Metadata = { alternates: { canonical: '/careers' }, title: 'Careers', description: 'Jobs at Cafe Nova Bistro in East Twickenham: barista, breakfast chef, front of house and kitchen roles in a friendly, family-run café.' }
 
 const TEAM: Record<string, string> = { front: 'Front of house', kitchen: 'Kitchen', coffee: 'Coffee bar' }
 const HOURS = (h?: string | null) => (h ? h.replace('-', ' ').replace(/^./, (c) => c.toUpperCase()) : '')
@@ -49,7 +50,7 @@ export default async function CareersPage() {
             <h2>Where</h2>
             <address>{s.address?.split('\n').map((x) => <span key={x}>{x}<br /></span>)}</address>
             <h2>Hours</h2>
-            <ul className="hours">{s.hours?.map((h) => <li key={h.days}><span>{h.days}</span><span>{h.time}</span></li>)}</ul>
+            <Hours s={s} />
           </aside>
         </section>
       </main>

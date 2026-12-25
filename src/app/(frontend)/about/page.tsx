@@ -4,7 +4,7 @@ import { Header, Footer } from '@/components/Chrome'
 import { NovaArcs } from '@/components/NovaLogo'
 import { getPages, getSettings } from '@/lib/data'
 
-export const metadata: Metadata = { title: 'About', description: 'Cafe Nova Bistro is run by Süleyman Demir: 60 years of family hospitality, 20 years in Richmond, and British and Turkish breakfasts on one table in East Twickenham.' }
+export const metadata: Metadata = { alternates: { canonical: '/about' }, title: 'About', description: 'Cafe Nova Bistro is run by Süleyman Demir: 60 years of family hospitality, 20 years in Richmond, and British and Turkish breakfasts on one table in East Twickenham.' }
 
 export default async function AboutPage() {
   const [s, pages] = await Promise.all([getSettings(), getPages()])

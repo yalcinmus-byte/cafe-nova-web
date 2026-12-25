@@ -27,6 +27,19 @@ const nextConfig: NextConfig = {
 
     return webpackConfig
   },
+  async headers() {
+    const long = [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' }]
+    return [
+      { source: '/film/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+      { source: '/img/:path*', headers: long },
+      { source: '/brand/:path*', headers: long },
+      { source: '/:path*', headers: [
+        { key: 'X-Content-Type-Options', value: 'nosniff' },
+        { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+      ] },
+    ]
+  },
   async redirects() {
     return [
       { source: '/admin/hq', destination: '/hq', permanent: false },

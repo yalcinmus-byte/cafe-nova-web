@@ -7,6 +7,7 @@ import { BrandIcon } from './BrandIcon'
 import { BookingCalendar } from './BookingCalendar'
 import { EnquiryForm } from './EnquiryForm'
 import { Badges, Icon } from './Icons'
+import { Photo } from './Photo'
 import { HygieneRating } from './HygieneRating'
 
 type Links = Record<string, string | null | undefined>
@@ -129,7 +130,7 @@ export function Seasonal({ theme }: { theme: Theme | null }) {
           )}
           <div className="row-ctas">
             <Link className="btn btn--light" href={theme.bannerLink || '/events'}>See what’s on</Link>
-            <Link className="btn btn--ghost-light" href="/menu#seasonal-specials">Full seasonal menu</Link>
+            <Link className="btn btn--ghost-light" href={items.length > 0 ? '/menu#seasonal-specials' : '/menu'}>{items.length > 0 ? 'Full seasonal menu' : 'See the menu'}</Link>
           </div>
         </div>
         {src ? <figure className="seasonal__photo"><img src={src} alt={m?.alt || `Cafe Nova Bistro dressed for ${theme.name}`} loading="lazy" /></figure> : <SeasonArt decor={theme.decor ?? 'none'} />}
@@ -193,7 +194,7 @@ export function NewOnMenu({ c }: { c: Homepage['newOnMenu'] }) {
   return (
     <section className="new-dish" aria-labelledby="new-dish-title">
       <div className="wrap new-dish__inner">
-        <figure className="new-dish__img">{src ? <img src={src} alt={dish.name} loading="lazy" /> : <span className="new-dish__ph" aria-hidden="true"><img src="/brand/nova-arcs.svg" alt="" /></span>}{dish.badges?.includes('new') && <span className="new-dish__tag">New</span>}</figure>
+        <figure className="new-dish__img">{src ? <Photo src={src} alt={dish.name} sizes="(max-width: 800px) 90vw, 560px" /> : <span className="new-dish__ph" aria-hidden="true"><img src="/brand/nova-arcs.svg" alt="" /></span>}{dish.badges?.includes('new') && <span className="new-dish__tag">New</span>}</figure>
         <div>
           {c?.eyebrow && <p className="eyebrow">{c.eyebrow}</p>}
           <h2 id="new-dish-title">{c?.title}</h2>
@@ -301,7 +302,7 @@ function ReviewCards({ reviews, kind }: { reviews: Review[]; kind: 'google' | 't
       {reviews.map((q) => (
         <li key={q.id}>
           <figure>
-            {kind === 'google' ? <span className="rev-cards__stars" aria-label="Rated 5 of 5">★★★★★</span> : <span className="tasec__bubbles" aria-label="Rated 5 of 5">{Array.from({ length: 5 }).map((_, i) => <i key={i} />)}</span>}
+            {kind === 'google' ? <span className="rev-cards__stars" role="img" aria-label="Rated 5 of 5">★★★★★</span> : <span className="tasec__bubbles" role="img" aria-label="Rated 5 of 5">{Array.from({ length: 5 }).map((_, i) => <i key={i} />)}</span>}
             {q.title && <h3>{q.title}</h3>}
             <blockquote>“{q.quote}”</blockquote>
             <figcaption>{q.author}{q.date ? ` · ${new Date(q.date).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}` : ''}</figcaption>
@@ -475,7 +476,7 @@ export function CakeCounter({ items, offers }: { items: MenuItem[]; offers: Offe
           {items.slice(0, 4).map((i) => (
             <li key={i.id}>
               <Link href={`/menu#${i.slug}`}>
-                <span className="counter__img">{photo(i) ? <img src={photo(i)!} alt={i.name} loading="lazy" /> : <img className="counter__arcs" src="/brand/nova-arcs.svg" alt="" />}</span>
+                <span className="counter__img">{photo(i) ? <Photo src={photo(i)!} alt={i.name} sizes="(max-width: 900px) 46vw, 300px" /> : <img className="counter__arcs" src="/brand/nova-arcs.svg" alt="" />}</span>
                 <b>{i.name}</b>
                 <small>{i.price != null ? gbp(i.price) : 'At the counter'}</small>
               </Link>

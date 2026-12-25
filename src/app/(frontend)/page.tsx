@@ -9,6 +9,8 @@ import { BookEvent, CakeCounter, CareersTeaser, OffersSection, SupplierBar, Even
 import { ShopSection } from '@/components/ShopSection'
 import { deliveryAreas } from '@/lib/ordering'
 
+export const metadata = { alternates: { canonical: '/' } }
+
 export default async function Home() {
   const [settings, svc, dishes, events, theme, reviews, shop, shopItemsRaw, home, jobs, partners, offers, cakes] = await Promise.all([getSettings(), getService(), getSignatures(), getHomeEvents(), getActiveTheme(), getReviews(), getShop(), getShopItems(), getHomepage(), getJobs(), getPartners(), getOffers(), getCounter()])
   const now = londonNow()
